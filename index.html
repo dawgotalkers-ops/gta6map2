@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -406,7 +407,7 @@
   </div>
 
   <!-- TOP-LEFT HUD: GTA 6 Status Bars, Home/Work & Samsung Top-Left Turn Sidebar -->
-  <div id="hud-top-left" class="hud-fadeable fixed top-3 left-3 sm:top-4 sm:left-4 z-30 flex flex-col gap-2 w-[252px] sm:w-[295px]">
+  <div id="hud-top-left" class="hud-fadeable fixed top-3 left-2.5 sm:top-4 sm:left-4 z-40 flex flex-col gap-1.5 sm:gap-2 w-[196px] sm:w-[295px]">
     <div class="hud-glass rounded-md px-3 py-2 flex flex-col gap-2">
       <!-- Health, Stamina, Focus Row -->
       <div id="hud-status-bars" class="grid grid-cols-3 gap-3">
@@ -546,7 +547,7 @@
   </div>
 
   <!-- TOP-CENTER HUD: Quick-Directions POI Bar (Food, Fast Food, Pizza, Gas, Bars, 18+ Clubs) -->
-  <div id="nav-banner-wrap" class="hud-fadeable fixed top-3 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 max-w-[calc(100vw-24px)] md:max-w-[520px] pointer-events-none">
+  <div id="nav-banner-wrap" class="hud-fadeable fixed bottom-[154px] xl:bottom-auto xl:top-3 left-1/2 -translate-x-1/2 z-30 flex flex-col-reverse xl:flex-col items-center gap-1.5 max-w-[calc(100vw-24px)] xl:max-w-[520px] pointer-events-none">
     <!-- Quick POI Bar -->
     <div id="poi-quick-bar" class="pointer-events-auto hud-glass rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
       <button data-poi="food" class="poi-chip px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/18 text-[11px] font-bold uppercase tracking-wide text-white flex items-center gap-1.5 shrink-0 transition">
@@ -619,34 +620,36 @@
   </div>
 
   <!-- MOVABLE WIDGET 2: Speed Limit Sign, 0 MPH Speedometer & Quick Controls -->
-  <div id="widget-speed" class="hud-fadeable hud-draggable fixed top-[62px] right-3 sm:top-[68px] sm:right-4 z-30">
-    <div class="hud-glass rounded-md px-2.5 py-2 flex items-center gap-2">
-      <span class="drag-handle text-white/35 hover:text-white/75 flex items-center" title="Drag to move Speedometer">
-        <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
-      </span>
-      <!-- Speed Limit Indicator Sign (real road speed limit) -->
-      <div id="speed-limit-btn" title="Road Speed Limit" class="speed-limit-sign shrink-0">
-        <span class="text-[6px] font-black tracking-tighter uppercase">SPEED</span>
-        <span class="text-[6px] font-black tracking-tighter uppercase">LIMIT</span>
-        <span id="speed-limit-val" class="text-[15px] font-black tracking-tight mt-0.5">45</span>
-      </div>
-      <div class="text-right min-w-[54px]">
-        <div class="flex items-baseline justify-end gap-1">
-          <span id="speed-val" class="text-xl sm:text-2xl font-black leading-none tracking-tight text-white">0</span>
-          <span id="speed-unit" class="text-[10px] font-extrabold uppercase tracking-widest" style="color: var(--vice-teal);">MPH</span>
+  <div id="widget-speed" class="hud-fadeable hud-draggable fixed top-[62px] right-2.5 sm:top-[68px] sm:right-4 z-30">
+    <div class="hud-glass rounded-md px-2 py-1.5 sm:px-2.5 sm:py-2 flex flex-col sm:flex-row items-end sm:items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span class="drag-handle text-white/35 hover:text-white/75 flex items-center" title="Drag to move Speedometer">
+          <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+        </span>
+        <!-- Speed Limit Indicator Sign (real road speed limit) -->
+        <div id="speed-limit-btn" title="Road Speed Limit" class="speed-limit-sign shrink-0">
+          <span class="text-[6px] font-black tracking-tighter uppercase">SPEED</span>
+          <span class="text-[6px] font-black tracking-tighter uppercase">LIMIT</span>
+          <span id="speed-limit-val" class="text-[15px] font-black tracking-tight mt-0.5">45</span>
         </div>
-        <div id="gps-status-text" class="text-[9px] font-bold uppercase tracking-wider text-white/55 mt-0.5">GPS READY</div>
+        <div class="text-right min-w-[48px] sm:min-w-[54px]">
+          <div class="flex items-baseline justify-end gap-1">
+            <span id="speed-val" class="text-xl sm:text-2xl font-black leading-none tracking-tight text-white">0</span>
+            <span id="speed-unit" class="text-[10px] font-extrabold uppercase tracking-widest" style="color: var(--vice-teal);">MPH</span>
+          </div>
+          <div id="gps-status-text" class="text-[9px] font-bold uppercase tracking-wider text-white/55 mt-0.5">GPS READY</div>
+        </div>
       </div>
-      <div class="h-7 w-px bg-white/15"></div>
+      <div class="hidden sm:block h-7 w-px bg-white/15"></div>
       <div class="flex items-center gap-1">
         <button id="btn-gps-locate" title="Enable Live GPS & Recenter" class="p-1.5 sm:p-2 rounded bg-white/10 hover:bg-white/20 transition text-white">
-          <i data-lucide="crosshair" class="w-4 h-4" style="color: var(--vice-teal);"></i>
+          <i data-lucide="crosshair" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--vice-teal);"></i>
         </button>
         <button id="btn-tts-toggle" title="Toggle Voice TTS" class="p-1.5 sm:p-2 rounded bg-white/10 hover:bg-white/20 transition text-white">
-          <i id="tts-icon" data-lucide="volume-2" class="w-4 h-4" style="color: var(--vice-pink);"></i>
+          <i id="tts-icon" data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--vice-pink);"></i>
         </button>
         <button id="btn-notif-toggle" title="Toggle GPS Turn Notifications" class="p-1.5 sm:p-2 rounded bg-white/10 hover:bg-white/20 transition text-white">
-          <i id="notif-icon" data-lucide="bell" class="w-4 h-4" style="color: var(--vice-amber);"></i>
+          <i id="notif-icon" data-lucide="bell" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--vice-amber);"></i>
         </button>
       </div>
     </div>
@@ -3629,3 +3632,4 @@
   </script>
 </body>
 </html>
+```
